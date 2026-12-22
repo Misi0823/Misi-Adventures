@@ -111,12 +111,19 @@ main{position:relative}
 h1{min-height:52px;padding-right:70px;display:flex;align-items:center}
 #view>.card:has(#tn){margin-top:36px}
 #view>[data-do=day]{margin-top:28px}
+#ava{width:40px;height:40px;top:22px}#ava span{font-size:.65rem}
+#menu{position:absolute;top:68px;right:14px;z-index:1500;background:#fff;border-radius:14px;box-shadow:0 8px 24px #0006;padding:6px;min-width:190px}#menu[hidden]{display:none}
+#menu button{display:block;width:100%;text-align:left;background:none;color:#0b1f4d;font-weight:400;border-radius:8px}
+body.writer #login{display:none}body:not(.writer) [data-do=newtrip]{display:none}
+.legend button{font-size:.6rem;padding:2px 7px;min-height:24px}
+.legend{margin-bottom:20px}#view>[data-do=day]{margin-top:44px}
+.way details{position:relative;margin-bottom:18px}.way details:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:18px;border-left:1px dashed rgba(190,220,255,.45)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
-<main><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><b>MiSi<span>Adventures</span></b></button></h1><label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label><canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div><div id="view"></div><button class="q" id="login" type="button">Anmelden</button></main>
+<main><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><b>MiSi<span>Adventures</span></b></button></h1><label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label><div id="menu" hidden><button type="button" id="mphoto">Profilfoto ändern</button><button type="button" id="mout">Abmelden</button></div><canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div><div id="view"></div><button class="q" id="login" type="button">Anmelden</button></main>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
@@ -183,12 +190,12 @@ let map=null,marks=[];
 function route(list){const g=list.filter(s=>s.lat!=null);return g.length?`<div id="map"></div><ol class="legend">${g.map((s,i)=>`<li><button data-pin="${i}">${i+1}. ${esc(s.place)}</button></li>`).join("")}</ol>`:""}
 function drawMap(list){if(map){map.remove();map=null}const el=$("#map");if(!el||!window.L)return;const g=list.filter(s=>s.lat!=null),p=g.map(s=>[s.lat,s.lon]);
 map=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
-L.polyline(p,{color:"#0b1f4d",weight:8,opacity:.8}).addTo(map);L.polyline(p,{color:"#ffd166",weight:4,dashArray:"8 6"}).addTo(map);
+L.polyline(p,{color:"#0b1f4d",weight:3,opacity:.5}).addTo(map);L.polyline(p,{color:"#ffd166",weight:1.5,dashArray:"4 5"}).addTo(map);
 marks=p.map((q,i)=>L.marker(q,{icon:L.divIcon({className:"pin",html:i+1,iconSize:[26,26]})}).bindPopup(esc(g[i].place)).addTo(map));
 map.fitBounds(p,{padding:[30,30],maxZoom:12})}
 function render(){const t=trips.find(t=>t.id===open),v=$("#view");
 if(!t){open=null;v.innerHTML=stats(steps)+"<h2>Deine Reisen</h2>"+(trips.length?"":"<p>Noch keine Reise. Leg unten deine erste an.</p>")+[...trips].sort((a,b)=>b.start.localeCompare(a.start)).map(t=>{const l=sorted(t.id),pic=t.cover||l.flatMap(s=>s.photos||[])[0],c=[...new Set(l.map(s=>(s.country||"").trim()).filter(Boolean))].join(", ");return `<button class="card trip" data-open="${esc(t.id)}"><h3>${esc(t.name)}</h3>${pic?`<img data-p="${esc(pic)}" alt="">`:'<i class="ph"></i>'}<span class="mute">${day(t.start)}${(t.end||l[l.length-1]?.date||"")>t.start?" bis "+day(t.end||l[l.length-1].date):""}</span><span class="mute">${l.length} ${l.length===1?"Eintrag":"Einträge"}${c?", "+esc(c):""}</span></button>`}).join("")+
-`<div class="card"><h3>Neue Reise</h3><input id="tn" placeholder="z. B. Gran Canaria"><label>Von<input id="ts" type="date" value="${today()}"></label><label>Bis<input id="te" type="date" value="${today()}"></label><button data-do="trip">Reise anlegen</button></div>`;return}
+(!newTrip?`<button data-do="newtrip">Reisen anlegen</button>`:`<div class="card"><h3>Neue Reise</h3><input id="tn" placeholder="z. B. Gran Canaria"><label>Von<input id="ts" type="date" value="${today()}"></label><label>Bis<input id="te" type="date" value="${today()}"></label><button data-do="trip">Speichern</button> <button class="q" data-do="newtrip">Abbrechen</button></div>`);return}
 const l=sorted(t.id);
 v.innerHTML=`<button class="q" data-do="back">‹ Alle Reisen</button><h2>${esc(t.name)}</h2>${t.cover?`<img class="cover" data-p="${esc(t.cover)}" alt="Startfoto">`:""}${assets?`<label class="btn q">${t.cover?"Startfoto ändern":"Startfoto wählen"}<input type="file" accept="image/*" data-cover="1"></label>`:""}<p class="text">${esc(t.desc)}</p><button class="q" data-do="desc">${t.desc?"Beschreibung bearbeiten":"Beschreibung hinzufügen"}</button>${info(t,l)}${route(l)}<button data-do="day">Neuen Tag hinzufügen</button><div id="form"></div><div class="way" style="margin-top:16px">${days(t,l).map(d=>`<details data-day="${esc(d)}" ${shown===d?"open":""}><summary><span>${day(d)}</span><span class="ort">${esc([...new Set(l.filter(s=>s.date===d).map(s=>s.place))].join(", "))}</span><span class="mute">${l.filter(s=>s.date===d).length} Eintr.</span></summary><div class="row">${l.filter(s=>s.date===d).map(s=>`<article class="card"><h3>${esc(s.place)}</h3><span class="mute">${esc(s.country)}</span><p class="text">${esc(s.text)}</p><div class="pics">${(s.photos||[]).map(p=>`<img data-p="${esc(p)}" alt="Foto aus ${esc(s.place)}" loading="lazy">`).join("")}</div>${s.lat!=null?`<a class="btn q" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${+s.lat}&mlon=${+s.lon}#map=12/${+s.lat}/${+s.lon}">Auf Karte zeigen</a>`:""}<button class="q" data-edit="${esc(s.id)}">Bearbeiten</button><button class="q" data-del="${esc(s.id)}">${sure===s.id?"Wirklich löschen?":"Löschen"}</button></article>`).join('<span class="plus">··+··</span>')}</div><button data-new="${esc(d)}">Eintrag hinzufügen</button>${l.some(s=>s.date===d)?"":`<button class="q" data-delday="${esc(d)}">Tag entfernen</button>`}</details>`).join("")||"<p>Noch kein Tag. Leg deinen ersten Tag an.</p>"}</div><button class="q" data-do="deltrip">${sure===t.id?"Reise wirklich löschen?":"Reise löschen"}</button>`;drawMap(l)}
 function form(s,date){edit=s?.id||uid();photos=[...(s?.photos||[])];
@@ -201,7 +208,11 @@ if(e.target.dataset.avatar){const f=e.target.files[0];if(!f)return;msg("Profilbi
 if(e.target.dataset.cover){const t=trips.find(t=>t.id===open),f=e.target.files[0];if(!f)return;msg("Startfoto wird hochgeladen …");try{const a=await assets.upload(await small(f));await saveTrip(trips.find(x=>x.id===t.id),{cover:a.id});msg("")}catch(x){msg("Das Startfoto konnte nicht gespeichert werden. Bitte versuch es noch einmal.")}return}
 busy=true;const id=edit;msg("Fotos werden hochgeladen …");
 try{for(const f of e.target.files){const a=await assets.upload(await small(f));if(edit===id){photos.push(a.id);$("#pc").textContent=photos.length+" Fotos"}}msg("")}catch(x){msg("Ein Foto konnte nicht hochgeladen werden. Bitte versuch es noch einmal.")}busy=false});
-let shown=null;
+let shown=null,newTrip=false;
+$("#ava").addEventListener("click",e=>{if(e.target.tagName==="INPUT")return;e.preventDefault();e.stopPropagation();$("#menu").hidden=!$("#menu").hidden});
+$("#mphoto").onclick=()=>{$("#menu").hidden=true;$("#ava input").click()};
+$("#mout").onclick=()=>{$("#menu").hidden=true;$("#login").click()};
+document.addEventListener("click",e=>{if(!e.target.closest("#menu,#ava"))$("#menu").hidden=true});
 document.addEventListener("click",e=>{if(e.target.closest("button,a,label"))return;
 const i=e.target.closest(".row .pics img");if(i){const on=i.classList.toggle("large");if(on)i.closest(".card").classList.add("big");i.scrollIntoView({block:"nearest",inline:"nearest"});return}
 e.target.closest(".row>.card")?.classList.toggle("big")});
@@ -213,13 +224,14 @@ else if(d.do==="back"){if(!db)return;open=null;sure=null;msg("");render();scroll
 else if(d.pin){const m=marks[+d.pin];if(map&&m){map.setView(m.getLatLng(),13);m.openPopup();$("#map").scrollIntoView({block:"center"})}}
 else if(d.do==="desc"){const t=trips.find(t=>t.id===open);$("#form").innerHTML=`<div class="card" style="margin-top:12px"><textarea id="de" rows="5" placeholder="Beschreibung der Reise">${esc(t.desc)}</textarea><button data-do="savedesc">Speichern</button> <button class="q" data-do="cancel">Abbrechen</button></div>`;$("#form").scrollIntoView()}
 else if(d.do==="savedesc"){await saveTrip(trips.find(t=>t.id===open),{desc:$("#de").value.trim()});$("#form").innerHTML="";msg("Gespeichert");render()}
+else if(d.do==="newtrip"){newTrip=!newTrip;render();if(newTrip)$("#tn").scrollIntoView({block:"center"})}
 else if(d.do==="day")dayForm();
 else if(d.new)form(null,d.new);
 else if(d.do==="saveday"){const t=trips.find(t=>t.id===open),v=$("#nd").value;if(!v)return msg("Bitte wähle ein Datum.");await saveDays(t,[...new Set([...(t.days||[]),v])]);shown=v;$("#form").innerHTML="";msg("");render()}
 else if(d.delday){const t=trips.find(t=>t.id===open);await saveDays(t,(t.days||[]).filter(x=>x!==d.delday));render()}
 else if(d.edit)form(steps.find(s=>s.id===d.edit));
 else if(d.do==="cancel"){$("#form").innerHTML="";render()}
-else if(d.do==="trip"){const name=$("#tn").value.trim();if(!name)return msg("Gib der Reise einen Namen.");const start=$("#ts").value||today(),end=$("#te").value||start;if(end<start)return msg("Das Bis-Datum liegt vor dem Von-Datum.");const id=uid();await db.doc("trips/"+id).set({name,start,end});open=id;msg("");render()}
+else if(d.do==="trip"){const name=$("#tn").value.trim();if(!name)return msg("Gib der Reise einen Namen.");const start=$("#ts").value||today(),end=$("#te").value||start;if(end<start)return msg("Das Bis-Datum liegt vor dem Von-Datum.");const id=uid();await db.doc("trips/"+id).set({name,start,end});open=id;newTrip=false;msg("");render()}
 else if(d.do==="save"){if(busy)return msg("Warte, bis die Fotos hochgeladen sind.");const place=$("#pl").value.trim(),g=$("#ge").value.trim(),c=coords(g);if(!place)return msg("Bitte trag einen Ort ein.");if(g&&!c)return msg("Koordinaten nicht erkannt. Beispiel: 27.7606, -15.5860");
 b.disabled=true;await db.doc("steps/"+edit).set({trip:open,date:$("#d").value||today(),place,country:$("#co").value.trim(),text:$("#tx").value,lat:c?c[0]:null,lon:c?c[1]:null,photos});shown=$("#d").value;$("#form").innerHTML="";msg("Gespeichert");render()}
 else if(d.del){if(sure!==d.del){sure=d.del;render();return}await db.doc("steps/"+d.del).delete()}
