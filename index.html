@@ -105,6 +105,8 @@ summary{font-size:.95rem;padding:10px 12px;gap:8px;min-height:44px;border-radius
 .row button,.row .btn{font-size:.85rem;min-height:44px}
 @media(max-width:600px){main{padding:12px 10px 40px}h2{font-size:1.3rem}body{font-size:15px}input,textarea{font-size:16px}button,.btn{min-height:44px}#map{height:260px}.card{padding:14px}.cover{height:180px}}
 .row .card:not(.big)>:is(a,button){display:none}
+.info .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.legend{gap:4px;margin:6px 0}.legend button{font-size:.7rem;line-height:1.2;padding:3px 8px;min-height:28px}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -172,13 +174,12 @@ $("#form").innerHTML=`<div class="card" style="margin-top:12px"><input id="nd" t
 const dist=list=>{const g=list.filter(s=>s.lat!=null);let d=0;g.forEach((s,i)=>{if(i&&g[i-1].trip===s.trip)d+=km(g[i-1],s)});return Math.round(d).toLocaleString("de-DE")};
 const tiles=a=>`<div class="stats">${a.map(([v,t])=>`<div><b>${v}</b><span class="mute">${t}</span></div>`).join("")}</div>`;
 const stats=list=>tiles([[trips.length,"Reisen"],[new Set(list.map(s=>(s.country||"").trim().toLowerCase()).filter(Boolean)).size,"Länder"],[dist(list),"km gesamt"]]);
-function info(t,l){const n=t.end?Math.round((Date.parse(t.end)-Date.parse(t.start))/864e5)+1:days(t,l).length;
-return `<div class="info">${tiles([[new Date(t.start+"T12:00").toLocaleDateString("de-DE",{month:"long",year:"numeric"}),"Zeitraum"],[n,n===1?"Tag":"Tage"],[dist(l),"Kilometer"]])}</div>`}
+function info(t,l){return `<div class="info">${tiles([[new Set(l.map(s=>s.date)).size,"Reisetage"],[l.length,"Einträge"],[new Set(l.map(s=>(s.country||"").trim().toLowerCase()).filter(Boolean)).size,"Länder"],[dist(l),"km Luftlinie"]])}</div>`}
 let map=null,marks=[];
 function route(list){const g=list.filter(s=>s.lat!=null);return g.length?`<div id="map"></div><ol class="legend">${g.map((s,i)=>`<li><button data-pin="${i}">${i+1}. ${esc(s.place)}</button></li>`).join("")}</ol>`:""}
 function drawMap(list){if(map){map.remove();map=null}const el=$("#map");if(!el||!window.L)return;const g=list.filter(s=>s.lat!=null),p=g.map(s=>[s.lat,s.lon]);
 map=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
-L.polyline(p,{color:"#0b4ea2",weight:3,dashArray:"6 6"}).addTo(map);
+L.polyline(p,{color:"#0b1f4d",weight:8,opacity:.8}).addTo(map);L.polyline(p,{color:"#ffd166",weight:4,dashArray:"8 6"}).addTo(map);
 marks=p.map((q,i)=>L.marker(q,{icon:L.divIcon({className:"pin",html:i+1,iconSize:[26,26]})}).bindPopup(esc(g[i].place)).addTo(map));
 map.fitBounds(p,{padding:[30,30],maxZoom:12})}
 function render(){const t=trips.find(t=>t.id===open),v=$("#view");
