@@ -136,7 +136,7 @@ const draw=()=>{x.clearRect(0,0,360,360);fill({type:"Sphere"},"#2f8fe8");fill(la
 const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};
 let last=null,from=null;c.onpointerdown=e=>{last=from=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(!last)return;turn((e.clientX-last[0])*.6,(e.clientY-last[1])*.6);last=[e.clientX,e.clientY]};
-const home=()=>document.querySelector(".home").click();
+const home=()=>{p.rotate([-10.4,-51.2]);draw();document.querySelector(".home").click()};
 c.onpointerup=e=>{if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home();last=from=null};c.onpointercancel=()=>last=from=null;
 c.onkeydown=e=>{if(e.key==="Enter")return home();const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(k){e.preventDefault();turn(...k)}};draw()}catch(e){c.remove()}})();
 </script>
