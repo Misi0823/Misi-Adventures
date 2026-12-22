@@ -123,6 +123,7 @@ body.writer #login{display:none}body:not(.writer) [data-do=newtrip]{display:none
 #map{height:220px}@media(max-width:600px){#map{height:180px}}
 #view summary{display:grid;grid-template-columns:10em minmax(0,1fr) auto auto;column-gap:8px;font-size:.75rem;text-align:left;padding:8px 10px}
 #view summary>span{font-size:inherit;margin:0;white-space:nowrap}#view summary .ort{font-weight:700}#view summary .mute{font-size:.68rem}
+#globe{border-radius:18px}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -139,10 +140,16 @@ const draw=()=>{x.clearRect(0,0,360,360);fill({type:"Sphere"},"#2f8fe8");fill(la
 const r=p.rotate(),mid=[-r[0],-r[1]];(window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.55)return;const [a,b]=p(q);x.beginPath();x.arc(a,b,5,0,7);x.fillStyle="#ff5a5f";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke()})};
 window.setPlaces=list=>{window.places=list.filter(s=>s.lat!=null&&s.lon!=null).map(s=>[s.lon,s.lat]);draw()};
 const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};
-let last=null,from=null;c.onpointerdown=e=>{last=from=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(!last)return;turn((e.clientX-last[0])*.6,(e.clientY-last[1])*.6);last=[e.clientX,e.clientY]};
-const home=()=>{p.rotate([-10.4,-51.2]);draw();document.querySelector(".home").click()};
-c.onpointerup=e=>{if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home();last=from=null};c.onpointercancel=()=>last=from=null;
+const pts=new Map();let from=null,multi=false,gap=0;
+const zoom=f=>{p.scale(Math.max(176,Math.min(1400,p.scale()*f)));draw()};
+const spread=()=>{const [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+const home=()=>{p.scale(176).rotate([-10.4,-51.2]);draw();document.querySelector(".home").click()};
+c.onpointerdown=e=>{if(!pts.size){multi=false;from=[e.clientX,e.clientY]}pts.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);if(pts.size===2){multi=true;gap=spread()}};
+c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+if(pts.size===2){const g=spread();if(gap)zoom(g/gap);gap=g}else if(pts.size===1){const k=.6*176/p.scale();turn((e.clientX-o[0])*k,(e.clientY-o[1])*k)}};
+c.onpointerup=e=>{pts.delete(e.pointerId);if(!pts.size&&!multi&&from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home()};
+c.onpointercancel=e=>pts.delete(e.pointerId);
+c.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
 c.onkeydown=e=>{if(e.key==="Enter")return home();const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(k){e.preventDefault();turn(...k)}};draw()}catch(e){c.remove()}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
