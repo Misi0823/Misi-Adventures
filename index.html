@@ -3,193 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Misi Adventures</title>
-<meta name="claude:search" content="Misi Adventures ist ein Reisetagebuch: Reisen anlegen, Einträge mit Ort, Text und Fotos festhalten, Route und Statistik ansehen. .">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#10233f">
+<title>MiSi Adventures</title>
+<meta name="claude:search" content="MiSi Adventures ist ein Reisetagebuch: Reisen anlegen, Einträge mit Ort, Text und Fotos festhalten, Route und Statistik ansehen.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f2;--card:#fff;--ink:#102a33;--mute:#557079;--sea:#0f6e7c;--on:#fff;--sun:#f2b705;--line:#cfdcda;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d24;--card:#132a33;--ink:#e6f0ef;--mute:#98b0b6;--sea:#5cc4cf;--on:#08222a;--line:#27444e;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0c1d24;--card:#132a33;--ink:#e6f0ef;--mute:#98b0b6;--sea:#5cc4cf;--on:#08222a;--line:#27444e;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:16px}
-h1{font-size:2rem;margin:8px 0 16px;line-height:1.1}h2{margin:12px 0}h3{margin:0}
-button,input,textarea{font:inherit;color:inherit}
-input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:8px}
-button,.btn{background:var(--sea);color:var(--on);border:0;border-radius:99px;padding:9px 18px;cursor:pointer;display:inline-block}
-.q{background:none;color:var(--sea);padding:6px 8px}
-.home{background:none;color:var(--ink);padding:0;border-radius:4px;font-weight:700}
-.trip img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:8px}.trip span{display:block}
-.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
-.trip{width:100%;text-align:left;color:var(--ink);background:var(--card);border-radius:14px}
-.mute{color:var(--mute);font-size:.9rem}
-.stats{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0}.stats b{display:block;font-size:1.6rem}
-svg{width:100%;background:var(--card);border-radius:14px}
-.way{border-left:3px dashed var(--sun);padding-left:18px;margin-left:8px}
-.way .card{position:relative}
-.way .card:before{content:"";position:absolute;left:-27px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--sun)}
-.pics{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.pics img{height:180px;border-radius:8px}
-p.text{white-space:pre-wrap;margin:8px 0}
-input[type=file]{display:none}
-#msg{color:var(--sea);min-height:1.5em}
-body{line-height:1.5}
-main{max-width:920px;padding:20px 16px 48px}
-h1{margin:0;padding:36px 24px;border-radius:28px;background:linear-gradient(135deg,#0a3d4a,#127c86)}
-.home{color:#fff;font-size:clamp(2rem,9vw,3.4rem);letter-spacing:-.03em;text-align:left;line-height:1}
-h2{font-size:1.6rem;letter-spacing:-.02em;margin:28px 0 12px}
-#msg{margin:8px 4px}
-button,.btn{font-weight:700;padding:12px 22px}
-button.q,.btn.q{font-weight:400;padding:8px 10px}
-button.home{padding:0}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-input,textarea{padding:13px 14px;border-radius:14px}
-.card{border-radius:22px;padding:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stats div{background:var(--card);border-radius:18px;padding:14px 16px}
-.stats b{font-size:2rem;line-height:1.1;color:var(--sea)}
-#view{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 14px;align-items:start}
-#view>*{grid-column:1/-1;min-width:0}
-#view>.trip{grid-column:auto;padding:10px 10px 16px;font-weight:400;transition:transform .15s}
-#view>.trip:hover{transform:translateY(-3px)}
-.trip h3{font-size:1.35rem;margin:10px 8px 2px}.trip span{padding:0 8px}
-.trip img{height:190px;border-radius:14px;margin:0;display:block}
-.trip:not(:has(img)):before{content:"";display:block;height:190px;border-radius:14px;background:linear-gradient(160deg,#127c86 55%,#f2b705 55%)}
-#view>button:not(.trip){justify-self:start}
-.way{border-left-style:solid;border-left-width:2px}
-.way .card:before{left:-28px}
-.pics{scroll-snap-type:x mandatory}.pics img{height:240px;border-radius:16px;scroll-snap-align:start}
+:root{--bg:#f4f6f8;--card:#fff;--ink:#172b46;--mute:#718096;--sea:#174a78;--on:#fff;--sun:#e6b85c;--line:#e1e8ee;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1d2b;--card:#142b3d;--ink:#edf4f8;--mute:#a9bac8;--sea:#83c4e6;--on:#0d263b;--line:#2b4355;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1d2b;--card:#142b3d;--ink:#edf4f8;--mute:#a9bac8;--sea:#83c4e6;--on:#0d263b;--line:#2b4355;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#edf3f7 0%,var(--bg) 360px) fixed;color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif}
+main{width:min(1080px,100%);margin:auto;padding:22px 22px 64px}h1,h2,h3,p{margin-top:0}h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.7px;margin:26px 0 12px}h3{margin:0 0 8px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button,.btn{background:var(--sea);color:var(--on);border:0;border-radius:99px;padding:11px 18px;font-weight:700;display:inline-block}button.q,.btn.q{background:transparent;color:var(--sea);padding:8px 10px;font-weight:600}.home{background:none;color:var(--ink);padding:0;border:0;border-radius:0;text-align:left}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 20px}.home{display:flex;align-items:center;gap:11px}.brandmark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#173e67,#3185ad);display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800;box-shadow:0 7px 18px #174a7833}.brandname{font-size:21px;font-weight:800;letter-spacing:-.8px;line-height:1}.brandname span{color:#2c789e}.brandtag{display:block;color:var(--mute);font-size:10px;font-weight:700;letter-spacing:1.6px;margin-top:5px}.login{border:1px solid var(--line);background:var(--card);color:var(--sea);padding:9px 16px}
+.hero{position:relative;overflow:hidden;border-radius:28px;min-height:245px;padding:30px;color:white;background:linear-gradient(110deg,rgba(8,29,53,.9),rgba(17,75,111,.48)),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85") center 48%/cover;box-shadow:0 12px 32px rgba(17,42,69,.12);display:flex;flex-direction:column;justify-content:flex-end}.hero .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;color:#d9eaf4}.hero h2{font:700 clamp(30px,5vw,48px)/1.08 "Playfair Display",Georgia,serif;margin:9px 0}.hero p{margin:0;color:#e5eff5;max-width:510px}
+#msg{color:var(--sea);min-height:1.5em;margin:10px 4px;font-size:13px}#globe{display:block;width:min(270px,72vw);height:auto;margin:18px auto 4px;touch-action:none;cursor:grab}#ava{display:block;width:58px;height:58px;margin:12px auto;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:var(--card)}#ava span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:.8rem}#ava img{width:100%;height:100%;object-fit:cover}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 2px 14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:3px 0 0;color:var(--mute);font-size:13px}
+#view{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;align-items:start}#view>*{min-width:0}#view>h2,#view>p,#view>svg,#view>.stats,#view>.way,#view>#form,#view>button:not(.trip){grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;margin-bottom:12px;box-shadow:0 5px 20px rgba(18,45,72,.045)}.trip{width:100%;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 16px;box-shadow:0 5px 20px rgba(18,45,72,.045);transition:transform .18s,box-shadow .18s}.trip:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(17,42,69,.1)}.trip img,.trip .ph{width:100%;height:190px;object-fit:cover;border-radius:15px;display:block;margin-bottom:12px}.trip h3{font-size:18px;margin:0 8px 5px}.trip span{display:block;padding:0 8px;color:var(--mute);font-size:12px}.ph{background:linear-gradient(135deg,#d9eaf2,#7baec8)}.mute{color:var(--mute);font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}.stats div{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:center;min-width:0}.stats b{display:block;font-size:clamp(18px,3vw,25px);line-height:1.2;color:var(--sea)}.stats .mute{display:block;font-size:11px;margin-top:4px}
+input,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin:6px 0 12px;outline:none}input:focus,textarea:focus{border-color:var(--sea);box-shadow:0 0 0 3px color-mix(in srgb,var(--sea) 15%,transparent)}textarea{resize:vertical}label{display:block;font-size:13px;font-weight:700;color:var(--mute)}input[type=file]{display:none}
+.way{border:0;padding:0;margin:16px 0}.way .card:before{display:none}details{margin-bottom:12px}summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;font-weight:700;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--sea)}details[open]>summary:after{content:"−"}summary .mute{margin-left:auto;font-weight:500}details[open]>summary{margin-bottom:12px}.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:2px 1px 8px}.row>.card{flex:0 0 min(300px,86%);min-width:0;scroll-snap-align:start;overflow-wrap:anywhere}.pics{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.pics img{height:180px;max-width:85%;object-fit:cover;border-radius:13px;scroll-snap-align:start}p.text{white-space:pre-wrap;margin:8px 0}.cover{width:100%;height:260px;object-fit:cover;border-radius:22px;display:block;margin:12px 0}#view>svg{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px}#view>button:not(.trip){justify-self:start}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}body:not(.writer) :is([data-edit],[data-del],[data-new],[data-delday],[data-do=day],[data-do=deltrip],label.btn,#form){display:none}body:not(.writer) .card:has(#tn){display:none}body:not(.writer) #ava{pointer-events:none}
+@media(max-width:600px){main{padding:14px 14px 48px}.topbar{margin-bottom:16px}.hero{min-height:220px;padding:23px;border-radius:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sectionhead{margin-top:24px}.cover{height:210px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-h1{background:none;padding:0;border-radius:0;text-align:left}
-.home{color:var(--ink);font-size:1.35rem;line-height:.95;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:10px}
-.home:before{content:"";width:40px;height:40px;flex:none;border-radius:50% 50% 50% 8px;background:radial-gradient(circle,#f2b705 0 6px,#127c86 7px)}
-.home span{display:block;color:var(--sea)}
-#globe{display:block;width:180px;height:180px;margin:16px auto 4px;touch-action:none;cursor:grab}
-html:root:root{--bg:#0b1f4d;--card:rgba(5,22,58,.5);--ink:#fff;--mute:#cfe2ff;--sea:#9fd0ff;--on:#08204a;--line:rgba(190,220,255,.35);--sun:#ffd166;color-scheme:dark}
-body{min-height:100vh;background:linear-gradient(170deg,#0b1f4d 0%,#134a9c 55%,#1f6fc4 100%) fixed #0b1f4d}
-.home:before{background:radial-gradient(circle,#fff 0 6px,#2f8fe8 7px)}
-.trip:not(:has(img)):before{background:linear-gradient(160deg,#2f8fe8,#7cc4ff)}
-details{margin-bottom:12px}summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;background:var(--card);border-radius:18px;padding:14px 18px;font-weight:700;font-size:1.2rem}
-summary:after{content:"▾"}details[open]>summary:after{content:"▴"}summary .mute{margin-left:auto;font-weight:400}details[open]>summary{margin-bottom:12px}
-.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding-bottom:4px}
-.row>.card{flex:0 0 min(280px,85%);min-width:0;scroll-snap-align:start;overflow-wrap:anywhere}
-.way{border:0;padding:0;margin-left:0}.way .card:before{display:none}
-.row .pics img{height:180px}
-.cover{width:100%;height:220px;object-fit:cover;border-radius:22px;display:block}
-.trip h3{margin:4px 8px 10px}.ph{display:block;height:190px;border-radius:14px;margin-bottom:8px;background:linear-gradient(160deg,#2f8fe8,#7cc4ff)}.trip img{margin-bottom:8px}
-.trip:not(:has(img)):before{display:none}
-#globe{width:min(300px,85vw);height:min(300px,85vw)}
-#ava{display:block;width:64px;height:64px;margin-top:10px;border-radius:50%;overflow:hidden;cursor:pointer;border:2px solid var(--ink);background:var(--card)}
-#ava span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:.8rem}#ava img{width:100%;height:100%;object-fit:cover}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stats div{padding:8px;border-radius:12px;text-align:center}.stats b{font-size:1.2rem}.stats .mute{display:block;font-size:.7rem;line-height:1.2}
-body:not(.writer) :is([data-edit],[data-del],[data-new],[data-delday],[data-do=day],[data-do=deltrip],label.btn,#form){display:none}
-body:not(.writer) .card:has(#tn){display:none}body:not(.writer) #ava{pointer-events:none}
 </style>
 </head>
 <body>
-<main><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><b>Misi<span>Adventures</span></b></button></h1><label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label><canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div><div id="view"></div><button class="q" id="login" type="button">Anmelden</button></main>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
+<main>
+<header class="topbar"><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><span class="brandmark">M<span style="color:#f4d28a">S</span></span><span><span class="brandname">Mi<span>Si</span> Adventures</span><small class="brandtag">DEIN REISETAGEBUCH</small></span></button></h1><button class="login" id="login" type="button">Anmelden</button></header>
+<section class="hero"><span class="eyebrow">Deine Welt. Deine Geschichten.</span><h2>Abenteuer erleben.<br>Erinnerungen behalten.</h2><p>Halte besondere Orte, kleine Momente und große Reisen fest – alles an einem Platz.</p></section>
+<label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label>
+<canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div>
+<div class="sectionhead"><div><h2>Deine Abenteuer</h2><p>Alle Reisen und Erinnerungen im Überblick</p></div></div><div id="view"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script><script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
 <script>
-(()=>{const c=document.getElementById("globe");try{const x=c.getContext("2d");x.scale(5/3,5/3);const w=window.Datamap.prototype.worldTopo,land=topojson.feature(w,w.objects.world),p=d3.geoOrthographic().scale(176).translate([180,180]).rotate([-10,-35]),g=d3.geoPath(p,x);
-const fill=(o,f)=>{x.beginPath();g(o);x.fillStyle=f;x.fill()};
-const draw=()=>{x.clearRect(0,0,360,360);fill({type:"Sphere"},"#2f8fe8");fill(land,"#e8f4ff");x.strokeStyle="#0b1f4d";x.lineWidth=.7;x.stroke()};
-const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};
-let last=null,from=null;c.onpointerdown=e=>{last=from=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(!last)return;turn((e.clientX-last[0])*.6,(e.clientY-last[1])*.6);last=[e.clientX,e.clientY]};
-const home=()=>document.querySelector(".home").click();
-c.onpointerup=e=>{if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home();last=from=null};c.onpointercancel=()=>last=from=null;
-c.onkeydown=e=>{if(e.key==="Enter")return home();const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(k){e.preventDefault();turn(...k)}};draw()}catch(e){c.remove()}})();
+(()=>{const c=document.getElementById("globe");try{const x=c.getContext("2d");x.scale(5/3,5/3);const w=window.Datamap.prototype.worldTopo,land=topojson.feature(w,w.objects.world),p=d3.geoOrthographic().scale(176).translate([180,180]).rotate([-10,-35]),g=d3.geoPath(p,x);const fill=(o,f)=>{x.beginPath();g(o);x.fillStyle=f;x.fill()};const draw=()=>{x.clearRect(0,0,360,360);fill({type:"Sphere"},"#2f8fe8");fill(land,"#e8f4ff");x.strokeStyle="#0b1f4d";x.lineWidth=.7;x.stroke()};const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};let last=null,from=null;c.onpointerdown=e=>{last=from=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!last)return;turn((e.clientX-last[0])*.6,(e.clientY-last[1])*.6);last=[e.clientX,e.clientY]};const home=()=>document.querySelector(".home").click();c.onpointerup=e=>{if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home();last=from=null};c.onpointercancel=()=>last=from=null;c.onkeydown=e=>{if(e.key==="Enter")return home();const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(k){e.preventDefault();turn(...k)}};draw()}catch(e){c.remove()}})();
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// HIER deine Werte aus der Firebase-Konsole einfügen (Projekteinstellungen > Meine Apps)
-const firebaseConfig = {
-  apiKey: "AIzaSyBmMNHO4WLhLxxOlGhDxnZmXmUFVTfz7wM",
-  authDomain: "misi-adventures.firebaseapp.com",
-  projectId: "misi-adventures",
-  appId: "1:1079396308079:web:110707240273a46043699a"
-};
+const firebaseConfig={apiKey:"AIzaSyBmMNHO4WLhLxxOlGhDxnZmXmUFVTfz7wM",authDomain:"misi-adventures.firebaseapp.com",projectId:"misi-adventures",appId:"1:1079396308079:web:110707240273a46043699a"};
 </script>
 <script>
-(()=>{const note=t=>document.getElementById("msg").textContent=t;
-if(firebaseConfig.apiKey==="EINFUEGEN"){window.claude={use:async()=>null};setTimeout(()=>note("Bitte zuerst die Firebase-Werte in die index.html einfügen."),50);return}
-firebase.initializeApp(firebaseConfig);const fs=firebase.firestore(),auth=firebase.auth();
-const assets={upload:async blob=>{const b=await createImageBitmap(blob),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*z;c.height=b.height*z;c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>900000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}
-const r=fs.collection("photos").doc();await r.set({d});return{id:r.id}}};
-window.claude={use:async n=>n==="db"?fs:assets};
-// Fotos nachladen
-const cache={},fill=()=>document.querySelectorAll("img[data-p]:not([src])").forEach(async i=>{const id=i.dataset.p;i.setAttribute("src","");
-cache[id]=cache[id]||fs.collection("photos").doc(id).get().then(s=>s.data().d);try{i.src=await cache[id]}catch(e){delete cache[id]}});
-new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});
-// Anmeldung nur zum Bearbeiten
-const btn=document.getElementById("login");
-btn.onclick=()=>auth.currentUser?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>note("Anmeldung nicht möglich. Ist die Adresse in Firebase freigegeben?"));
-auth.onAuthStateChanged(u=>{document.body.classList.toggle("writer",!!u);btn.textContent=u?"Abmelden":"Anmelden"})})();
+(()=>{const note=t=>document.getElementById("msg").textContent=t;if(firebaseConfig.apiKey==="EINFUEGEN"){window.claude={use:async()=>null};setTimeout(()=>note("Bitte zuerst die Firebase-Werte in die index.html einfügen."),50);return}firebase.initializeApp(firebaseConfig);const fs=firebase.firestore(),auth=firebase.auth();const assets={upload:async blob=>{const b=await createImageBitmap(blob),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*z;c.height=b.height*z;c.getContext("2d").drawImage(b,0,0,c.width,c.height);let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>900000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}const r=fs.collection("photos").doc();await r.set({d});return{id:r.id}}};window.claude={use:async n=>n==="db"?fs:assets};const cache={},fill=()=>document.querySelectorAll("img[data-p]:not([src])").forEach(async i=>{const id=i.dataset.p;i.setAttribute("src","");cache[id]=cache[id]||fs.collection("photos").doc(id).get().then(s=>s.data().d);try{i.src=await cache[id]}catch(e){delete cache[id]}});new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});const btn=document.getElementById("login");btn.onclick=()=>auth.currentUser?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>note("Anmeldung nicht möglich. Ist die Adresse in Firebase freigegeben?"));auth.onAuthStateChanged(u=>{document.body.classList.toggle("writer",!!u);btn.textContent=u?"Abmelden":"Anmelden"})})();
 </script>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let db,assets,trips=[],steps=[],open=null,edit=null,photos=[],sure=null;
-const msg=t=>$("#msg").textContent=t;
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const day=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
-function coords(s){const m=String(s).match(/(?:@|q=|map=\d+\/|^\s*)(-?\d{1,2}\.\d+)[,\/ ]\s*(-?\d{1,3}\.\d+)/);return m?[+m[1],+m[2]]:null}
-function km(a,b){const r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lon-a.lon)/2)**2;return 12742*Math.asin(Math.sqrt(h))}
-const sorted=id=>steps.filter(s=>s.trip===id).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id));
-const days=(t,l)=>[...new Set([...(t.days||[]),...l.map(s=>s.date)])].sort();
-const saveTrip=(t,patch)=>{const {id,...o}=t;return db.doc("trips/"+id).set({...o,...patch})};
-const saveDays=(t,list)=>saveTrip(t,{days:list});
-function dayForm(){const t=trips.find(t=>t.id===open),last=days(t,sorted(open)).pop(),n=new Date((last||t.start)+"T12:00");if(last)n.setDate(n.getDate()+1);
-$("#form").innerHTML=`<div class="card" style="margin-top:12px"><input id="nd" type="date" aria-label="Datum des Tages" value="${n.toLocaleDateString("sv-SE")}"><button data-do="saveday">Tag anlegen</button> <button class="q" data-do="cancel">Abbrechen</button></div>`}
-function stats(list){const g=list.filter(s=>s.lat!=null);let d=0;g.forEach((s,i)=>{if(i&&g[i-1].trip===s.trip)d+=km(g[i-1],s)});
-const n=(v,t)=>`<div><b>${v}</b><span class="mute">${t}</span></div>`;
-return `<div class="stats">${n(new Set(list.map(s=>s.date)).size,"Reisetage")}${n(list.length,"Einträge")}${n(new Set(list.map(s=>(s.country||"").trim().toLowerCase()).filter(Boolean)).size,"Länder")}${n(Math.round(d).toLocaleString("de-DE"),"km Luftlinie")}</div>`}
-function route(list){const g=list.filter(s=>s.lat!=null);if(!g.length)return "";
-const k=Math.cos(g[0].lat*Math.PI/180),x=g.map(s=>s.lon*k),y=g.map(s=>-s.lat),mx=(Math.min(...x)+Math.max(...x))/2,my=(Math.min(...y)+Math.max(...y))/2,
-z=Math.min(520/(Math.max(...x)-Math.min(...x)||1),220/(Math.max(...y)-Math.min(...y)||1)),p=g.map((s,i)=>[300+(x[i]-mx)*z,150+(y[i]-my)*z]);
-return `<svg viewBox="0 0 600 300" role="img" aria-label="Routenskizze"><polyline points="${p.join(" ")}" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="8 6"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="7" fill="var(--sea)"/><text x="${q[0]}" y="${q[1]-12}" text-anchor="middle" font-size="14" fill="var(--ink)">${esc(g[i].place)}</text>`).join("")}</svg>`}
-function render(){const t=trips.find(t=>t.id===open),v=$("#view");
-if(!t){open=null;v.innerHTML=stats(steps)+"<h2>Deine Reisen</h2>"+(trips.length?"":"<p>Noch keine Reise. Leg unten deine erste an.</p>")+[...trips].sort((a,b)=>b.start.localeCompare(a.start)).map(t=>{const l=sorted(t.id),pic=t.cover||l.flatMap(s=>s.photos||[])[0],c=[...new Set(l.map(s=>(s.country||"").trim()).filter(Boolean))].join(", ");return `<button class="card trip" data-open="${esc(t.id)}"><h3>${esc(t.name)}</h3>${pic?`<img data-p="${esc(pic)}" alt="">`:'<i class="ph"></i>'}<span class="mute">${day(t.start)}${(t.end||l[l.length-1]?.date||"")>t.start?" bis "+day(t.end||l[l.length-1].date):""}</span><span class="mute">${l.length} ${l.length===1?"Eintrag":"Einträge"}${c?", "+esc(c):""}</span></button>`}).join("")+
-`<div class="card"><h3>Neue Reise</h3><input id="tn" placeholder="z. B. Gran Canaria"><label>Von<input id="ts" type="date" value="${today()}"></label><label>Bis<input id="te" type="date" value="${today()}"></label><button data-do="trip">Reise anlegen</button></div>`;return}
-const l=sorted(t.id);
-v.innerHTML=`<button class="q" data-do="back">‹ Alle Reisen</button><h2>${esc(t.name)}</h2>${t.cover?`<img class="cover" data-p="${esc(t.cover)}" alt="Startfoto">`:""}${assets?`<label class="btn q">${t.cover?"Startfoto ändern":"Startfoto wählen"}<input type="file" accept="image/*" data-cover="1"></label>`:""}${route(l)}${stats(l)}<button data-do="day">Neuen Tag hinzufügen</button><div id="form"></div><div class="way" style="margin-top:16px">${days(t,l).map(d=>`<details data-day="${esc(d)}" ${shown===d?"open":""}><summary>${day(d)}<span class="mute">${l.filter(s=>s.date===d).length} Eintr.</span></summary><div class="row">${l.filter(s=>s.date===d).map(s=>`<article class="card"><h3>${esc(s.place)}</h3><span class="mute">${esc(s.country)}</span><p class="text">${esc(s.text)}</p><div class="pics">${(s.photos||[]).map(p=>`<img data-p="${esc(p)}" alt="Foto aus ${esc(s.place)}" loading="lazy">`).join("")}</div>${s.lat!=null?`<a class="btn q" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${+s.lat}&mlon=${+s.lon}#map=12/${+s.lat}/${+s.lon}">Auf Karte zeigen</a>`:""}<button class="q" data-edit="${esc(s.id)}">Bearbeiten</button><button class="q" data-del="${esc(s.id)}">${sure===s.id?"Wirklich löschen?":"Löschen"}</button></article>`).join("")}</div><button data-new="${esc(d)}">Eintrag hinzufügen</button>${l.some(s=>s.date===d)?"":`<button class="q" data-delday="${esc(d)}">Tag entfernen</button>`}</details>`).join("")||"<p>Noch kein Tag. Leg deinen ersten Tag an.</p>"}</div><button class="q" data-do="deltrip">${sure===t.id?"Reise wirklich löschen?":"Reise löschen"}</button>`}
-function form(s,date){edit=s?.id||uid();photos=[...(s?.photos||[])];
-$("#form").innerHTML=`<div class="card" style="margin-top:12px"><input id="d" type="date" value="${esc(s?.date||date||today())}"><input id="pl" placeholder="Ort" value="${esc(s?.place)}"><input id="co" placeholder="Land" value="${esc(s?.country)}"><textarea id="tx" rows="4" placeholder="Was habt ihr erlebt?">${esc(s?.text)}</textarea><input id="ge" placeholder="Koordinaten oder Karten-Link (für die Route)" value="${s?.lat!=null?s.lat+", "+s.lon:""}">${assets?`<label class="btn q">Foto aufnehmen<input type="file" accept="image/*" capture="environment"></label><label class="btn q">Aus Galerie<input type="file" accept="image/*" multiple></label><div id="pc" class="mute">${photos.length} Fotos</div>`:""}<button data-do="save">Speichern</button> <button class="q" data-do="cancel">Abbrechen</button></div>`;$("#form").scrollIntoView()}
-let busy=false,dirty=false;
-function refresh(){if($("#form")?.innerHTML){dirty=true;return}render()}
-async function small(f){const b=await createImageBitmap(f),z=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*z;c.height=b.height*z;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
-document.addEventListener("change",async e=>{if(e.target.type!=="file")return;
-if(e.target.dataset.avatar){const f=e.target.files[0];if(!f)return;msg("Profilbild wird hochgeladen …");try{const a=await assets.upload(await small(f));await db.doc("meta/profile").set({photo:a.id});msg("")}catch(x){msg("Das Profilbild konnte nicht gespeichert werden. Bitte versuch es noch einmal.")}return}
-if(e.target.dataset.cover){const t=trips.find(t=>t.id===open),f=e.target.files[0];if(!f)return;msg("Startfoto wird hochgeladen …");try{const a=await assets.upload(await small(f));await saveTrip(trips.find(x=>x.id===t.id),{cover:a.id});msg("")}catch(x){msg("Das Startfoto konnte nicht gespeichert werden. Bitte versuch es noch einmal.")}return}
-busy=true;const id=edit;msg("Fotos werden hochgeladen …");
-try{for(const f of e.target.files){const a=await assets.upload(await small(f));if(edit===id){photos.push(a.id);$("#pc").textContent=photos.length+" Fotos"}}msg("")}catch(x){msg("Ein Foto konnte nicht hochgeladen werden. Bitte versuch es noch einmal.")}busy=false});
-let shown=null;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");let db,assets,trips=[],steps=[],open=null,edit=null,photos=[],sure=null;const msg=t=>$("#msg").textContent=t;const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const day=d=>d?new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+function coords(s){const m=String(s).match(/(?:@|q=|map=\d+\/|^\s*)(-?\d{1,2}\.\d+)[,\/ ]\s*(-?\d{1,3}\.\d+)/);return m?[+m[1],+m[2]]:null}function km(a,b){const r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lon-a.lon)/2)**2;return 12742*Math.asin(Math.sqrt(h))}const sorted=id=>steps.filter(s=>s.trip===id).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id));const days=(t,l)=>[...new Set([...(t.days||[]),...l.map(s=>s.date)])].sort();const saveTrip=(t,patch)=>{const{id,...o}=t;return db.doc("trips/"+id).set({...o,...patch})};const saveDays=(t,list)=>saveTrip(t,{days:list});
+function dayForm(){const t=trips.find(t=>t.id===open),last=days(t,sorted(open)).pop(),n=new Date((last||t.start)+"T12:00");if(last)n.setDate(n.getDate()+1);$("#form").innerHTML=`<div class="card" style="margin-top:12px"><input id="nd" type="date" aria-label="Datum des Tages" value="${n.toLocaleDateString("sv-SE")}"><button data-do="saveday">Tag anlegen</button> <button class="q" data-do="cancel">Abbrechen</button></div>`}
+function stats(list){const g=list.filter(s=>s.lat!=null);let d=0;g.forEach((s,i)=>{if(i&&g[i-1].trip===s.trip)d+=km(g[i-1],s)});const n=(v,t)=>`<div><b>${v}</b><span class="mute">${t}</span></div>`;return `<div class="stats">${n(new Set(list.map(s=>s.date)).size,"Reisetage")}${n(list.length,"Einträge")}${n(new Set(list.map(s=>(s.country||"").trim().toLowerCase()).filter(Boolean)).size,"Länder")}${n(Math.round(d).toLocaleString("de-DE"),"km Luftlinie")}</div>`}
+function route(list){const g=list.filter(s=>s.lat!=null);if(!g.length)return "";const k=Math.cos(g[0].lat*Math.PI/180),x=g.map(s=>s.lon*k),y=g.map(s=>-s.lat),mx=(Math.min(...x)+Math.max(...x))/2,my=(Math.min(...y)+Math.max(...y))/2,z=Math.min(520/(Math.max(...x)-Math.min(...x)||1),220/(Math.max(...y)-Math.min(...y)||1)),p=g.map((s,i)=>[300+(x[i]-mx)*z,150+(y[i]-my)*z]);return `<svg viewBox="0 0 600 300" role="img" aria-label="Routenskizze"><polyline points="${p.join(" ")}" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="8 6"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="7" fill="var(--sea)"/><text x="${q[0]}" y="${q[1]-12}" text-anchor="middle" font-size="14" fill="var(--ink)">${esc(g[i].place)}</text>`).join("")}</svg>`}
+function render(){const t=trips.find(t=>t.id===open),v=$("#view");if(!t){open=null;v.innerHTML=stats(steps)+"<h2>Deine Reisen</h2>"+(trips.length?"":"<p>Noch keine Reise. Leg unten deine erste an.</p>")+[...trips].sort((a,b)=>b.start.localeCompare(a.start)).map(t=>{const l=sorted(t.id),pic=t.cover||l.flatMap(s=>s.photos||[])[0],c=[...new Set(l.map(s=>(s.country||"").trim()).filter(Boolean))].join(", ");return `<button class="card trip" data-open="${esc(t.id)}"><h3>${esc(t.name)}</h3>${pic?`<img data-p="${esc(pic)}" alt="">`:'<i class="ph"></i>'}<span>${day(t.start)}${(t.end||l[l.length-1]?.date||"")>t.start?" bis "+day(t.end||l[l.length-1].date):""}</span><span>${l.length} ${l.length===1?"Eintrag":"Einträge"}${c?", "+esc(c):""}</span></button>`}).join("")+`<div class="card"><h3>Neue Reise</h3><input id="tn" placeholder="z. B. Gran Canaria"><label>Von<input id="ts" type="date" value="${today()}"></label><label>Bis<input id="te" type="date" value="${today()}"></label><button data-do="trip">Reise anlegen</button></div>`;return}const l=sorted(t.id);v.innerHTML=`<button class="q" data-do="back">‹ Alle Reisen</button><h2>${esc(t.name)}</h2>${t.cover?`<img class="cover" data-p="${esc(t.cover)}" alt="Startfoto">`:""}${assets?`<label class="btn q">${t.cover?"Startfoto ändern":"Startfoto wählen"}<input type="file" accept="image/*" data-cover="1"></label>`:""}${route(l)}${stats(l)}<button data-do="day">Neuen Tag hinzufügen</button><div id="form"></div><div class="way" style="margin-top:16px">${days(t,l).map(d=>`<details data-day="${esc(d)}" ${shown===d?"open":""}><summary>${day(d)}<span class="mute">${l.filter(s=>s.date===d).length} Eintr.</span></summary><div class="row">${l.filter(s=>s.date===d).map(s=>`<article class="card"><h3>${esc(s.place)}</h3><span class="mute">${esc(s.country)}</span><p class="text">${esc(s.text)}</p><div class="pics">${(s.photos||[]).map(p=>`<img data-p="${esc(p)}" alt="Foto aus ${esc(s.place)}" loading="lazy">`).join("")}</div>${s.lat!=null?`<a class="btn q" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${+s.lat}&mlon=${+s.lon}#map=12/${+s.lat}/${+s.lon}">Auf Karte zeigen</a>`:""}<button class="q" data-edit="${esc(s.id)}">Bearbeiten</button><button class="q" data-del="${esc(s.id)}">${sure===s.id?"Wirklich löschen?":"Löschen"}</button></article>`).join("")}</div><button data-new="${esc(d)}">Eintrag hinzufügen</button>${l.some(s=>s.date===d)?"":`<button class="q" data-delday="${esc(d)}">Tag entfernen</button>`}</details>`).join("")||"<p>Noch kein Tag. Leg deinen ersten Tag an.</p>"}</div><button class="q" data-do="deltrip">${sure===t.id?"Reise wirklich löschen?":"Reise löschen"}</button>`}
+function form(s,date){edit=s?.id||uid();photos=[...(s?.photos||[])];$("#form").innerHTML=`<div class="card" style="margin-top:12px"><input id="d" type="date" value="${esc(s?.date||date||today())}"><input id="pl" placeholder="Ort" value="${esc(s?.place)}"><input id="co" placeholder="Land" value="${esc(s?.country)}"><textarea id="tx" rows="4" placeholder="Was habt ihr erlebt?">${esc(s?.text)}</textarea><input id="ge" placeholder="Koordinaten oder Karten-Link (für die Route)" value="${s?.lat!=null?s.lat+", "+s.lon:""}">${assets?`<label class="btn q">Foto aufnehmen<input type="file" accept="image/*" capture="environment"></label><label class="btn q">Aus Galerie<input type="file" accept="image/*" multiple></label><div id="pc" class="mute">${photos.length} Fotos</div>`:""}<button data-do="save">Speichern</button> <button class="q" data-do="cancel">Abbrechen</button></div>`;$("#form").scrollIntoView()}
+let busy=false,shown=null;function refresh(){if($("#form")?.innerHTML)return;render()}async function small(f){const b=await createImageBitmap(f),z=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*z;c.height=b.height*z;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+document.addEventListener("change",async e=>{if(e.target.type!=="file")return;if(e.target.dataset.avatar){const f=e.target.files[0];if(!f)return;msg("Profilbild wird hochgeladen …");try{const a=await assets.upload(await small(f));await db.doc("meta/profile").set({photo:a.id});msg("")}catch(x){msg("Das Profilbild konnte nicht gespeichert werden. Bitte versuch es noch einmal.")}return}if(e.target.dataset.cover){const t=trips.find(t=>t.id===open),f=e.target.files[0];if(!f)return;msg("Startfoto wird hochgeladen …");try{const a=await assets.upload(await small(f));await saveTrip(trips.find(x=>x.id===t.id),{cover:a.id});msg("")}catch(x){msg("Das Startfoto konnte nicht gespeichert werden. Bitte versuch es noch einmal.")}return}busy=true;const id=edit;msg("Fotos werden hochgeladen …");try{for(const f of e.target.files){const a=await assets.upload(await small(f));if(edit===id){photos.push(a.id);$("#pc").textContent=photos.length+" Fotos"}}msg("")}catch(x){msg("Ein Foto konnte nicht hochgeladen werden. Bitte versuch es noch einmal.")}busy=false});
 document.addEventListener("toggle",e=>{const x=e.target;if(!x.dataset?.day)return;if(x.open){shown=x.dataset.day;document.querySelectorAll("details[data-day]").forEach(o=>{if(o!==x)o.open=false})}else if(shown===x.dataset.day)shown=null},true);
-document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-try{
-if(d.open){open=d.open;sure=null;render()}
-else if(d.do==="back"){if(!db)return;open=null;sure=null;msg("");render();scrollTo(0,0)}
-else if(d.do==="day")dayForm();
-else if(d.new)form(null,d.new);
-else if(d.do==="saveday"){const t=trips.find(t=>t.id===open),v=$("#nd").value;if(!v)return msg("Bitte wähle ein Datum.");await saveDays(t,[...new Set([...(t.days||[]),v])]);shown=v;$("#form").innerHTML="";msg("");render()}
-else if(d.delday){const t=trips.find(t=>t.id===open);await saveDays(t,(t.days||[]).filter(x=>x!==d.delday));render()}
-else if(d.edit)form(steps.find(s=>s.id===d.edit));
-else if(d.do==="cancel"){$("#form").innerHTML="";render()}
-else if(d.do==="trip"){const name=$("#tn").value.trim();if(!name)return msg("Gib der Reise einen Namen.");const start=$("#ts").value||today(),end=$("#te").value||start;if(end<start)return msg("Das Bis-Datum liegt vor dem Von-Datum.");const id=uid();await db.doc("trips/"+id).set({name,start,end});open=id;msg("");render()}
-else if(d.do==="save"){if(busy)return msg("Warte, bis die Fotos hochgeladen sind.");const place=$("#pl").value.trim(),g=$("#ge").value.trim(),c=coords(g);if(!place)return msg("Bitte trag einen Ort ein.");if(g&&!c)return msg("Koordinaten nicht erkannt. Beispiel: 27.7606, -15.5860");
-b.disabled=true;await db.doc("steps/"+edit).set({trip:open,date:$("#d").value||today(),place,country:$("#co").value.trim(),text:$("#tx").value,lat:c?c[0]:null,lon:c?c[1]:null,photos});shown=$("#d").value;$("#form").innerHTML="";msg("Gespeichert");render()}
-else if(d.del){if(sure!==d.del){sure=d.del;render();return}await db.doc("steps/"+d.del).delete()}
-else if(d.do==="deltrip"){if(sure!==open){sure=open;render();return}const id=open;for(const s of sorted(id))await db.doc("steps/"+s.id).delete();await db.doc("trips/"+id).delete();open=null;render()}
-}catch(x){b.disabled=false;msg("Das hat nicht geklappt. Prüfe die Verbindung und deine Schreibrechte.")}});
-(async()=>{db=await window.claude?.use("db");if(!db)return msg("Speichern ist hier nicht verfügbar. Bitte lade die Seite neu.");
-assets=await window.claude.use("assets");if(assets)$("#ava input").disabled=false;
-db.collection("meta").onSnapshot(s=>{const p=s.docs.find(x=>x.id==="profile")?.data().photo;if(p)$("#ava span").innerHTML=`<img data-p="${esc(p)}" alt="Profilbild">`},()=>{});const got={};
-const sub=(n,set)=>db.collection(n).onSnapshot(s=>{set(s.docs.map(x=>({...x.data(),id:x.id})));got[n]=1;if(got.trips&&got.steps){if(!got.ok){got.ok=1;msg("")}refresh()}},()=>msg("Daten konnten nicht geladen werden. Bitte lade die Seite neu."));
-sub("trips",a=>trips=a);sub("steps",a=>steps=a)})();
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;try{if(d.open){open=d.open;sure=null;render()}else if(d.do==="back"){if(!db)return;open=null;sure=null;msg("");render();scrollTo(0,0)}else if(d.do==="day")dayForm();else if(d.new)form(null,d.new);else if(d.do==="saveday"){const t=trips.find(t=>t.id===open),v=$("#nd").value;if(!v)return msg("Bitte wähle ein Datum.");await saveDays(t,[...new Set([...(t.days||[]),v])]);shown=v;$("#form").innerHTML="";msg("");render()}else if(d.delday){const t=trips.find(t=>t.id===open);await saveDays(t,(t.days||[]).filter(x=>x!==d.delday));render()}else if(d.edit)form(steps.find(s=>s.id===d.edit));else if(d.do==="cancel"){$("#form").innerHTML="";render()}else if(d.do==="trip"){const name=$("#tn").value.trim();if(!name)return msg("Gib der Reise einen Namen.");const start=$("#ts").value||today(),end=$("#te").value||start;if(end<start)return msg("Das Bis-Datum liegt vor dem Von-Datum.");const id=uid();await db.doc("trips/"+id).set({name,start,end});open=id;msg("");render()}else if(d.do==="save"){if(busy)return msg("Warte, bis die Fotos hochgeladen sind.");const place=$("#pl").value.trim(),g=$("#ge").value.trim(),c=coords(g);if(!place)return msg("Bitte trag einen Ort ein.");if(g&&!c)return msg("Koordinaten nicht erkannt. Beispiel: 27.7606, -15.5860");b.disabled=true;await db.doc("steps/"+edit).set({trip:open,date:$("#d").value||today(),place,country:$("#co").value.trim(),text:$("#tx").value,lat:c?c[0]:null,lon:c?c[1]:null,photos});shown=$("#d").value;$("#form").innerHTML="";msg("Gespeichert");render()}else if(d.del){if(sure!==d.del){sure=d.del;render();return}await db.doc("steps/"+d.del).delete()}else if(d.do==="deltrip"){if(sure!==open){sure=open;render();return}const id=open;for(const s of sorted(id))await db.doc("steps/"+s.id).delete();await db.doc("trips/"+id).delete();open=null;render()}}catch(x){b.disabled=false;msg("Das hat nicht geklappt. Prüfe die Verbindung und deine Schreibrechte.")}});
+(async()=>{db=await window.claude?.use("db");if(!db)return msg("Speichern ist hier nicht verfügbar. Bitte lade die Seite neu.");assets=await window.claude.use("assets");if(assets)$("#ava input").disabled=false;db.collection("meta").onSnapshot(s=>{const p=s.docs.find(x=>x.id==="profile")?.data().photo;if(p)$("#ava span").innerHTML=`<img data-p="${esc(p)}" alt="Profilbild">`},()=>{});const got={};const sub=(n,set)=>db.collection(n).onSnapshot(s=>{set(s.docs.map(x=>({...x.data(),id:x.id})));got[n]=1;if(got.trips&&got.steps){if(!got.ok){got.ok=1;msg("")}refresh()}},()=>msg("Daten konnten nicht geladen werden. Bitte lade die Seite neu."));sub("trips",a=>trips=a);sub("steps",a=>steps=a)})();
 </script>
 </body>
 </html>
