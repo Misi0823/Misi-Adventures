@@ -120,6 +120,7 @@ body.writer #login{display:none}body:not(.writer) [data-do=newtrip]{display:none
 .way details{position:relative;margin-bottom:18px}.way details:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:18px;border-left:1px dashed rgba(190,220,255,.45)}
 .row{gap:0}.row>.plus{font-size:0;width:20px;height:0;flex:none;align-self:center;border-top:1px dashed rgba(190,220,255,.45)}
 #view [data-do=day],#view [data-new]{font-size:.75rem;padding:5px 12px;min-height:30px}
+#map{height:220px}@media(max-width:600px){#map{height:180px}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -193,7 +194,7 @@ function info(t,l){return `<div class="info">${tiles([[new Set(l.map(s=>s.date))
 let map=null,marks=[];
 function route(list){const g=list.filter(s=>s.lat!=null);return g.length?`<div id="map"></div><ol class="legend">${g.map((s,i)=>`<li><button data-pin="${i}">${i+1}. ${esc(s.place)}</button></li>`).join("")}</ol>`:""}
 function drawMap(list){if(map){map.remove();map=null}const el=$("#map");if(!el||!window.L)return;const g=list.filter(s=>s.lat!=null),p=g.map(s=>[s.lat,s.lon]);
-map=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
+map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
 L.polyline(p,{color:"#0b1f4d",weight:3,opacity:.5}).addTo(map);L.polyline(p,{color:"#ffd166",weight:1.5,dashArray:"4 5"}).addTo(map);
 marks=p.map((q,i)=>L.marker(q,{icon:L.divIcon({className:"pin",html:i+1,iconSize:[26,26]})}).bindPopup(esc(g[i].place)).addTo(map));
 map.fitBounds(p,{padding:[30,30],maxZoom:12})}
