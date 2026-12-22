@@ -121,6 +121,8 @@ body.writer #login{display:none}body:not(.writer) [data-do=newtrip]{display:none
 .row{gap:0}.row>.plus{font-size:0;width:20px;height:0;flex:none;align-self:center;border-top:1px dashed rgba(190,220,255,.45)}
 #view [data-do=day],#view [data-new]{font-size:.75rem;padding:5px 12px;min-height:30px}
 #map{height:220px}@media(max-width:600px){#map{height:180px}}
+#view summary{display:grid;grid-template-columns:10em minmax(0,1fr) auto auto;column-gap:8px;font-size:.75rem;text-align:left;padding:8px 10px}
+#view summary>span{font-size:inherit;margin:0;white-space:nowrap}#view summary .ort{font-weight:700}#view summary .mute{font-size:.68rem}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
