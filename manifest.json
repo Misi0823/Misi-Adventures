@@ -1,6 +1,6 @@
 {
-  "name": "MiSi Adventures",
-  "short_name": "MiSi",
+  "name": "MiSi-Adventures",
+  "short_name": "MiSi-Adv",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
