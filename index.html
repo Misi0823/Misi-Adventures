@@ -134,19 +134,30 @@ body.writer #login{display:none}body:not(.writer) [data-do=newtrip]{display:none
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
 <script>
-(()=>{const c=document.getElementById("globe");try{const x=c.getContext("2d");x.scale(5/3,5/3);const w=window.Datamap.prototype.worldTopo,land=topojson.feature(w,w.objects.world),p=d3.geoOrthographic().scale(176).translate([180,180]).rotate([-10,-35]),g=d3.geoPath(p,x);
+(()=>{const c=document.getElementById("globe");try{const x=c.getContext("2d");x.scale(5/3,5/3);const w=window.Datamap.prototype.worldTopo,land=topojson.feature(w,w.objects.world),p=d3.geoOrthographic().scale(168).translate([180,180]).rotate([-10,-35]),g=d3.geoPath(p,x);
 const fill=(o,f)=>{x.beginPath();g(o);x.fillStyle=f;x.fill()};
-const draw=()=>{x.clearRect(0,0,360,360);fill({type:"Sphere"},"#2f8fe8");fill(land,"#e8f4ff");x.strokeStyle="#0b1f4d";x.lineWidth=.7;x.stroke();
-const r=p.rotate(),mid=[-r[0],-r[1]];(window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.55)return;const [a,b]=p(q);x.beginPath();x.arc(a,b,5,0,7);x.fillStyle="#ff5a5f";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke()})};
+const rad=(a,b,r0,c2,d2,r1,st)=>{const G=x.createRadialGradient(a,b,r0,c2,d2,r1);st.forEach(q=>G.addColorStop(q[0],q[1]));return G};
+const path=o=>{x.beginPath();g(o)},S={type:"Sphere"};
+const ice={type:"FeatureCollection",features:land.features.filter(f=>f.id==="ATA"||f.id==="GRL")};
+const deserts=[[10,23,22],[47,23,13],[134,-25,16],[103,42,11],[62,40,9],[-112,33,8],[21,-23,8],[-69,-24,6]];
+const draw=()=>{const R=p.scale(),r=p.rotate(),mid=[-r[0],-r[1]];x.clearRect(0,0,360,360);
+x.fillStyle=rad(180,180,R*.98,180,180,R*1.07,[[0,"rgba(130,200,255,.75)"],[1,"rgba(130,200,255,0)"]]);x.beginPath();x.arc(180,180,R*1.07,0,7);x.fill();
+path(S);x.fillStyle=rad(180-R*.26,180-R*.3,R*.07,180,180,R,[[0,"#2b7bb9"],[.6,"#14558c"],[1,"#08294d"]]);x.fill();
+path(land);x.fillStyle="#4f7f45";x.fill();
+x.save();path(land);x.clip();deserts.forEach(d=>{const ll=[d[0],d[1]];if(d3.geoDistance(ll,mid)>1.5)return;const [a,b]=p(ll),q=d[2]*R/57;x.fillStyle=rad(a,b,0,a,b,q,[[0,"rgba(212,180,118,.95)"],[.6,"rgba(196,166,104,.7)"],[1,"rgba(196,166,104,0)"]]);x.fillRect(a-q,b-q,2*q,2*q)});x.restore();
+path(ice);x.fillStyle="#eef4f7";x.fill();
+path(land);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=.6;x.stroke();
+path(S);x.fillStyle=rad(180-R*.3,180-R*.37,R*.15,180,180,R,[[0,"rgba(255,255,255,.14)"],[.55,"rgba(0,0,0,0)"],[1,"rgba(0,8,30,.6)"]]);x.fill();
+(window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.55)return;const [a,b]=p(q);x.beginPath();x.arc(a,b,3,0,7);x.fillStyle="#ff5a5f";x.fill();x.lineWidth=1;x.strokeStyle="#fff";x.stroke()})};
 window.setPlaces=list=>{window.places=list.filter(s=>s.lat!=null&&s.lon!=null).map(s=>[s.lon,s.lat]);draw()};
 const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};
 const pts=new Map();let from=null,multi=false,gap=0;
-const zoom=f=>{p.scale(Math.max(176,Math.min(1400,p.scale()*f)));draw()};
+const zoom=f=>{p.scale(Math.max(168,Math.min(1400,p.scale()*f)));draw()};
 const spread=()=>{const [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
-const home=()=>{p.scale(176).rotate([-10.4,-51.2]);draw();document.querySelector(".home").click()};
+const home=()=>{p.scale(168).rotate([-10.4,-51.2]);draw();document.querySelector(".home").click()};
 c.onpointerdown=e=>{if(!pts.size){multi=false;from=[e.clientX,e.clientY]}pts.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);if(pts.size===2){multi=true;gap=spread()}};
 c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
-if(pts.size===2){const g=spread();if(gap)zoom(g/gap);gap=g}else if(pts.size===1){const k=.6*176/p.scale();turn((e.clientX-o[0])*k,(e.clientY-o[1])*k)}};
+if(pts.size===2){const g=spread();if(gap)zoom(g/gap);gap=g}else if(pts.size===1){const k=.6*168/p.scale();turn((e.clientX-o[0])*k,(e.clientY-o[1])*k)}};
 c.onpointerup=e=>{pts.delete(e.pointerId);if(!pts.size&&!multi&&from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<6)home()};
 c.onpointercancel=e=>pts.delete(e.pointerId);
 c.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
