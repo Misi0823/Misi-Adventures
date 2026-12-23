@@ -166,7 +166,7 @@ x.save();path(land);x.clip();deserts.forEach(d=>{const ll=[d[0],d[1]];if(d3.geoD
 path(ice);x.fillStyle="#eef4f7";x.fill();
 path(land);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=.6;x.stroke();
 path(S);x.fillStyle=rad(180-R*.3,180-R*.37,R*.15,180,180,R,[[0,"rgba(255,255,255,.14)"],[.55,"rgba(0,0,0,0)"],[1,"rgba(0,8,30,.6)"]]);x.fill();
-(window.routes||[]).forEach(o=>{path({type:"LineString",coordinates:o});x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=.8;x.stroke()});
+(window.routes||[]).forEach((o,i)=>{path({type:"LineString",coordinates:o});x.strokeStyle=["#ffd166","#ff8fab","#80ed99","#ffffff","#c77dff","#ff9f1c","#5ce1e6","#ff5a5f"][i%8]+"b3";x.lineWidth=.8;x.stroke()});
 (window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.55)return;const [a,b]=p(q);x.beginPath();x.arc(a,b,3,0,7);x.fillStyle="#ff5a5f";x.fill();x.lineWidth=1;x.strokeStyle="#fff";x.stroke()});
 if(R<=260)return;const used=[];x.font="600 7px system-ui";x.lineJoin="round";
 (window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.45)return;const [a,b]=p(q),bx=[a+5,b-4,x.measureText(q[2]).width,8];
