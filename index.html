@@ -153,6 +153,10 @@ body:not(.writer) [data-do=edittrip]{display:none}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b1f4d">
 </head>
 <body>
 <main><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><b>MiSi<span>Adventures</span></b></button></h1><label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label><div id="menu" hidden><button type="button" id="mphoto">Profilfoto ändern</button><button type="button" id="mout">Abmelden</button><button type="button" id="minfo">Info</button></div><div id="infobox" role="dialog" aria-modal="true" aria-label="Info" hidden><div><p><b>Reiseabenteuer von Micha und Silja</b></p><p>Version 08.23</p><button type="button" id="iclose">Schließen</button></div></div><button type="button" id="gclose" aria-label="Vergrößerung schließen" hidden>✕</button><canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div><div id="view"></div><button class="q" id="login" type="button">Anmelden</button></main>
