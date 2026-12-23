@@ -166,6 +166,7 @@ x.save();path(land);x.clip();deserts.forEach(d=>{const ll=[d[0],d[1]];if(d3.geoD
 path(ice);x.fillStyle="#eef4f7";x.fill();
 path(land);x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=.6;x.stroke();
 path(S);x.fillStyle=rad(180-R*.3,180-R*.37,R*.15,180,180,R,[[0,"rgba(255,255,255,.14)"],[.55,"rgba(0,0,0,0)"],[1,"rgba(0,8,30,.6)"]]);x.fill();
+(window.routes||[]).forEach(o=>{path({type:"LineString",coordinates:o});x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=.8;x.stroke()});
 (window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.55)return;const [a,b]=p(q);x.beginPath();x.arc(a,b,3,0,7);x.fillStyle="#ff5a5f";x.fill();x.lineWidth=1;x.strokeStyle="#fff";x.stroke()});
 if(R<=260)return;const used=[];x.font="600 7px system-ui";x.lineJoin="round";
 (window.places||[]).forEach(q=>{if(d3.geoDistance(q,mid)>1.45)return;const [a,b]=p(q),bx=[a+5,b-4,x.measureText(q[2]).width,8];
@@ -175,7 +176,9 @@ x.textAlign="center";x.font="400 6.5px system-ui";
 names.forEach(n=>{if(n.area*R*R<100||d3.geoDistance(n.c,mid)>1.35)return;const [a,b]=p(n.c),wd=x.measureText(n.t).width,bx=[a-wd/2,b-4,wd,8];
 if(used.some(u=>bx[0]<u[0]+u[2]&&u[0]<bx[0]+bx[2]&&bx[1]<u[1]+u[3]&&u[1]<bx[1]+bx[3]))return;used.push(bx);
 x.lineWidth=2;x.strokeStyle="#0008";x.strokeText(n.t,a,b+2.5);x.fillStyle="#ffe9a8";x.fillText(n.t,a,b+2.5)});x.textAlign="start"};
-window.setPlaces=list=>{window.places=list.filter(s=>s.lat!=null&&s.lon!=null).map(s=>[s.lon,s.lat,s.place||""]);draw()};
+window.setPlaces=list=>{window.places=list.filter(s=>s.lat!=null&&s.lon!=null).map(s=>[s.lon,s.lat,s.place||""]);
+const t={};list.filter(s=>s.lat!=null&&s.lon!=null).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id)).forEach(s=>(t[s.trip]=t[s.trip]||[]).push([s.lon,s.lat]));
+window.routes=Object.values(t).filter(o=>o.length>1);draw()};
 const turn=(dx,dy)=>{const r=p.rotate();p.rotate([r[0]+dx,Math.max(-80,Math.min(80,r[1]-dy))]);draw()};
 const pts=new Map();let from=null,multi=false,gap=0;
 const shut=document.getElementById("gclose");
