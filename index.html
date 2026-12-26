@@ -161,6 +161,19 @@ body:not(.writer) [data-do=edittrip]{display:none}
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0b1f4d">
+<style id="modern">/* Helles modernes Layout: diesen Block löschen = zurück zum blauen Layout */
+html:root:root{--bg:#f5f7f6;--card:#fff;--ink:#17211e;--mute:#5d6d68;--sea:#0f8a5f;--on:#fff;--line:#dde4e1;--sun:#0f8a5f;color-scheme:light}
+body{background:#f5f7f6}
+.card,summary{border:1px solid var(--line)}.card{border-radius:18px}button,.btn{border-radius:12px}button.q,.btn.q{border-radius:8px}
+.home b span{color:#0f8a5f}.home:before{background:radial-gradient(circle,#fff 0 6px,#0f8a5f 7px)}#ava{border-color:#0f8a5f}
+.stats>div{border:1px solid var(--line)}.stats b{color:var(--ink)!important}
+.sheet{background:#f5f7f6;border-top:1px solid var(--line);box-shadow:0 -8px 22px #17211e14}.sheet::before{background:#17211e33}
+.sheet>.trip{display:flex;flex-direction:column;align-items:stretch;text-align:left}.sheet>.trip>img,.sheet>.trip>.ph{order:-1;margin-bottom:6px}
+.ph{background:linear-gradient(160deg,#7cc3c9,#f0d3a4)}.trip:not(:has(img)):before{display:none}
+.way details:not(:last-child)::after{border-left-color:#17211e44}.row>.plus{border-top-color:#17211e44}
+.row>.card hr,.row>.card .land{border-color:var(--line)}
+#menu button,#infobox>div{color:#17211e}#infobox button{background:#0f8a5f;color:#fff}
+</style>
 </head>
 <body>
 <main><h1><button class="home" data-do="back" title="Zur Reiseübersicht"><b>MiSi<span>Adventures</span></b></button></h1><label id="ava" title="Profilbild wählen"><span>Foto</span><input type="file" accept="image/*" data-avatar="1" disabled></label><div id="menu" hidden><button type="button" id="mphoto">Profilfoto ändern</button><button type="button" id="mout">Abmelden</button><button type="button" id="minfo">Info</button></div><div id="infobox" role="dialog" aria-modal="true" aria-label="Info" hidden><div><p><b>Reiseabenteuer von Micha und Silja</b></p><p>Version 08.23</p><button type="button" id="iclose">Schließen</button></div></div><button type="button" id="gclose" aria-label="Vergrößerung schließen" hidden>✕</button><canvas id="globe" width="600" height="600" tabindex="0" role="img" aria-label="Weltkugel: antippen für die Startseite, wischen zum Drehen"></canvas><div id="msg" role="status">Wird geladen …</div><div id="view"></div><button class="q" id="login" type="button">Anmelden</button></main>
